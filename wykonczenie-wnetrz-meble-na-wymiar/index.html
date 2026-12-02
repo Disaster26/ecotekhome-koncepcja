@@ -56,7 +56,10 @@ ul{margin:0;padding:0;list-style:none}
 .podm a{display:block;padding:11px 22px;border:0;font-size:16px}
 .podm a:hover,.podm a.akt{background:var(--tlo2);color:var(--ziel-c)}
 .menu>li:hover .podm,.menu>li:focus-within .podm{display:block}
-.tel{display:flex;align-items:center;gap:9px;color:var(--tekst);text-decoration:none;font:600 17px/1 Manrope,sans-serif;white-space:nowrap}
+.tel{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tel .nr{display:flex;flex-direction:column;gap:4px}
+.tel a{color:var(--tekst);text-decoration:none;font:600 16px/1.2 Manrope,sans-serif}
+.tel a:hover{color:var(--ziel-c)}
 .tel svg{width:20px;height:20px;color:var(--ziel-c)}
 .top .btn{min-height:46px;padding:0 20px;font-size:16px}
 .burger{display:none;margin-left:auto;width:46px;height:46px;border:0;background:none;padding:11px;cursor:pointer}
@@ -318,8 +321,11 @@ form .btn{justify-self:start}
 :root{--hh:64px}
 body{font-size:16px}
 .logo img{width:168px}
-.tel span{display:none}
-.tel{width:46px;height:46px;justify-content:center;border:1px solid var(--linia)}
+.top .wrap{gap:12px}
+.tel,.burger{flex:none}
+.tel svg{display:none}
+.tel .nr{gap:0}
+.tel a{font-size:14px;padding:3px 0;text-align:right}
 .hero{flex-direction:column;align-items:stretch;background:var(--noc)}
 .hero-foto{position:relative;inset:auto;flex:1 1 0;min-height:min(62vw,30svh);max-height:52svh}
 .hero-foto img{position:absolute;inset:0;object-position:40% 45%}
@@ -375,6 +381,7 @@ form .btn{width:100%}
 .cook{left:10px;right:10px;bottom:10px;max-width:none;padding:14px 16px}
 .cook .prz button{flex:1}
 }
+@media (max-width:400px){.logo img{width:150px}}
 @media (max-width:760px) and (max-height:700px){.hero .lead{font-size:15px;margin-top:10px}.hero .btn{margin-top:24px;min-height:52px}.hero-in{padding-bottom:24px}}
 @media (min-width:761px) and (max-height:820px){.hero h1{font-size:clamp(38px,3.5vw,56px)}.hero .btn{margin-top:26px}.hero-in{padding:36px 0 60px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style>
@@ -393,7 +400,7 @@ form .btn{width:100%}
 <div class="wrap">
 <a class="logo" href="../" aria-label="EcoTek Home - strona główna"><img src="../img/logo.svg" width="212" height="50" alt="EcoTek Home - domy ekologiczne"></a>
 <ul class="menu" id="menu"><li><a href="../o-firmie/">O&nbsp;firmie</a></li><li><a class="rozw akt" href="../oferta/">Oferta</a><div class="podm"><a href="../projektowanie/">Projektowanie</a><a href="../budowa-domow/">Budowa domów</a><a href="../wykonczenie-wnetrz-meble-na-wymiar/" class="akt" aria-current="page">Wnętrza i&nbsp;meble na&nbsp;wymiar</a><a href="../domy-szkieletowe-gremagor/">Domy szkieletowe GreMagor</a></div></li><li><a href="../realizacje/">Realizacje</a></li><li><a href="../projekty-domow/">Projekty domów</a></li><li><a href="../kontakt/">Kontakt</a></li></ul>
-<a class="tel" href="tel:+48513057543" aria-label="Zadzwoń: 513 057 543"><svg aria-hidden="true"><use href="#stel"/></svg><span>513 057 543</span></a>
+<div class="tel"><svg aria-hidden="true"><use href="#stel"/></svg><span class="nr"><a href="tel:+48513057543" aria-label="Biuro projektowe: 513 057 543">513 057 543</a><a href="tel:+48601728276" aria-label="Biuro wykonawcze: 601 728 276">601 728 276</a></span></div>
 <a class="btn" href="../kontakt/">Zapytaj o&nbsp;dom</a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div>
@@ -437,7 +444,7 @@ form .btn{width:100%}
 <div><img src="../img/logo-jasne.svg" width="220" height="52" alt="EcoTek Home" loading="lazy"><p style="margin-top:16px;font-size:15px;max-width:30em">Projekty budowlane, budowa domów energooszczędnych i&nbsp;szkieletowych, wykończenie wnętrz i&nbsp;meble na&nbsp;wymiar. Gorzów Wielkopolski.</p></div>
 <div><b>Oferta</b><ul><li><a href="../projektowanie/">Projektowanie</a></li><li><a href="../budowa-domow/">Budowa domów</a></li><li><a href="../wykonczenie-wnetrz-meble-na-wymiar/">Wnętrza i&nbsp;meble na&nbsp;wymiar</a></li><li><a href="../domy-szkieletowe-gremagor/">Domy szkieletowe GreMagor</a></li></ul></div>
 <div><b>Firma</b><ul><li><a href="../o-firmie/">O&nbsp;firmie</a></li><li><a href="../realizacje/">Realizacje</a></li><li><a href="../projekty-domow/">Projekty domów</a></li><li><a href="../kontakt/">Kontakt</a></li></ul></div>
-<div><b>Kontakt</b><ul><li><a href="tel:+48513057543">+48 513 057 543</a></li><li><a href="tel:+48601728276">+48 601 728 276</a></li><li><a href="mailto:biuro@ecotekhome.pl">biuro@ecotekhome.pl</a></li><li>ul. Sportowa 4/I-1, 66-400 Gorzów Wielkopolski</li><li>pn-pt 8-16, sob. 10-14</li></ul></div>
+<div><b>Kontakt</b><ul><li><a href="tel:+48513057543">+48 513 057 543</a></li><li><a href="tel:+48601728276">+48 601 728 276</a></li><li><a href="mailto:biuro@ecotekhome.eu">biuro@ecotekhome.eu</a></li><li>ul. Mała 5, 66-400 Gorzów Wielkopolski</li><li>pn-pt 8-16</li></ul></div>
 <div class="dol"><span>© <span id="rok">2026</span> EcoTek Home Sp. z&nbsp;o.o. · <a href="../polityka-prywatnosci/">Polityka prywatności</a></span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=ecotekhome.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
 </div>
 </footer>
@@ -485,10 +492,10 @@ p.addEventListener('click',function(e){if(ruch>6){e.stopPropagation();e.preventD
 p.addEventListener('dragstart',function(e){e.preventDefault()});
 });
 var f=d.getElementById('form');
-if(f)f.addEventListener('submit',function(e){e.preventDefault();d.getElementById('info').textContent='To podgląd strony: formularz zacznie wysyłać zapytania po uruchomieniu na ecotekhome.pl.'});
+if(f)f.addEventListener('submit',function(e){e.preventDefault();d.getElementById('info').textContent='To podgląd strony: po uruchomieniu na ecotekhome.pl zapytania z formularza będą trafiać na biuro@ecotekhome.eu.'});
 var mp=d.getElementById('mapa');
 if(mp){
-var mapa=function(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Sportowa 4, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sportowa+4,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'};
+var mapa=function(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Mała 5, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ma%C5%82a+5,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'};
 d.getElementById('mapa-btn').onclick=mapa;
 var zg='';try{zg=localStorage.getItem('ecotek_zgoda')}catch(e){}
 if(zg==='tak')new IntersectionObserver(function(en,o){if(en[0].isIntersecting){mapa();o.disconnect()}},{rootMargin:'200px'}).observe(mp);

@@ -43,11 +43,11 @@ d.querySelectorAll('.strz').forEach(function(s){
 });
 // formularz (podglad)
 var f=d.getElementById('form');
-if(f)f.addEventListener('submit',function(e){e.preventDefault();d.getElementById('info').textContent='To podgląd strony: formularz zacznie wysyłać zapytania po uruchomieniu na ecotekhome.pl.'});
+if(f)f.addEventListener('submit',function(e){e.preventDefault();d.getElementById('info').textContent='To podgląd strony: po uruchomieniu na ecotekhome.pl zapytania z formularza będą trafiać na biuro@ecotekhome.eu.'});
 // mapa Google dopiero po kliknieciu lub przewinieciu
 var mp=d.getElementById('mapa');
 if(mp){
- var mapa=function(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Sportowa 4, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sportowa+4,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'};
+ var mapa=function(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Mała 5, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ma%C5%82a+5,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'};
  d.getElementById('mapa-btn').onclick=mapa;
  var zg='';try{zg=localStorage.getItem('ecotek_zgoda')}catch(e){}
  if(zg==='tak')new IntersectionObserver(function(en,o){if(en[0].isIntersecting){mapa();o.disconnect()}},{rootMargin:'200px'}).observe(mp);

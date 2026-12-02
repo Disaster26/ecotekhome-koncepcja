@@ -79,7 +79,7 @@ def naglowek(P, akt):
 <div class="wrap">
 <a class="logo" href="{dom}" aria-label="EcoTek Home - strona główna"><img src="{P}img/logo.svg" width="212" height="50" alt="EcoTek Home - domy ekologiczne"></a>
 <ul class="menu" id="menu">{''.join(li)}</ul>
-<a class="tel" href="tel:+48513057543" aria-label="Zadzwoń: 513 057 543"><svg aria-hidden="true"><use href="#stel"/></svg><span>513 057 543</span></a>
+<div class="tel"><svg aria-hidden="true"><use href="#stel"/></svg><span class="nr"><a href="tel:+48513057543" aria-label="Biuro projektowe: 513 057 543">513 057 543</a><a href="tel:+48601728276" aria-label="Biuro wykonawcze: 601 728 276">601 728 276</a></span></div>
 <a class="btn" href="{P}kontakt/">Zapytaj o dom</a>
 <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div>
@@ -100,7 +100,7 @@ def stopka(P):
 <div><img src="{P}img/logo-jasne.svg" width="220" height="52" alt="EcoTek Home" loading="lazy"><p style="margin-top:16px;font-size:15px;max-width:30em">Projekty budowlane, budowa domów energooszczędnych i szkieletowych, wykończenie wnętrz i meble na wymiar. Gorzów Wielkopolski.</p></div>
 <div><b>Oferta</b><ul>{of}</ul></div>
 <div><b>Firma</b><ul><li><a href="{P}o-firmie/">O firmie</a></li><li><a href="{P}realizacje/">Realizacje</a></li><li><a href="{P}projekty-domow/">Projekty domów</a></li><li><a href="{P}kontakt/">Kontakt</a></li></ul></div>
-<div><b>Kontakt</b><ul><li><a href="tel:+48513057543">+48 513 057 543</a></li><li><a href="tel:+48601728276">+48 601 728 276</a></li><li><a href="mailto:biuro@ecotekhome.pl">biuro@ecotekhome.pl</a></li><li>ul. Sportowa 4/I-1, 66-400 Gorzów Wielkopolski</li><li>pn-pt 8-16, sob. 10-14</li></ul></div>
+<div><b>Kontakt</b><ul><li><a href="tel:+48513057543">+48 513 057 543</a></li><li><a href="tel:+48601728276">+48 601 728 276</a></li><li><a href="mailto:biuro@ecotekhome.eu">biuro@ecotekhome.eu</a></li><li>ul. Mała 5, 66-400 Gorzów Wielkopolski</li><li>pn-pt 8-16</li></ul></div>
 <div class="dol"><span>© <span id="rok">2026</span> EcoTek Home Sp. z o.o. · <a href="{P}polityka-prywatnosci/">Polityka prywatności</a></span>{BADGE}</div>
 </div>
 </footer>
@@ -119,10 +119,9 @@ LB = '''<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powi
 FIRMA_LD = {"@context": "https://schema.org", "@type": "GeneralContractor", "@id": DOM + "#firma",
             "name": "EcoTek Home Sp. z o.o.", "url": DOM, "logo": DOM + "img/logo.svg", "image": DOM + "img/hero-1920.webp",
             "description": "Projekty budowlane, budowa domów energooszczędnych, pasywnych i szkieletowych GreMagor, wykończenie wnętrz i meble na wymiar.",
-            "telephone": "+48513057543", "email": "biuro@ecotekhome.pl", "vatID": "PL5993239966",
-            "address": {"@type": "PostalAddress", "streetAddress": "ul. Sportowa 4/I-1", "postalCode": "66-400", "addressLocality": "Gorzów Wielkopolski", "addressCountry": "PL"},
-            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"},
-                                          {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}],
+            "telephone": "+48513057543", "email": "biuro@ecotekhome.eu", "vatID": "PL5993239966",
+            "address": {"@type": "PostalAddress", "streetAddress": "ul. Mała 5", "postalCode": "66-400", "addressLocality": "Gorzów Wielkopolski", "addressCountry": "PL"},
+            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"}],
             "areaServed": "Polska"}
 
 def nbsp(s):
@@ -234,7 +233,7 @@ def glowna():
 <h1>Domy energooszczędne i szkieletowe w Gorzowie Wlkp. - od projektu po meble</h1>
 <p class="lead">Projektujemy i budujemy domy energooszczędne, pasywne i zeroenergetyczne. Całą inwestycję prowadzimy w jednych rękach: od pozwolenia na budowę, przez stan deweloperski lub pod klucz, po meble na wymiar.</p>
 <a class="btn" href="kontakt/">Zapytaj o swój dom</a>
-<p class="adr">Gorzów Wielkopolski, ul. Sportowa 4/I-1</p>
+<p class="adr">Gorzów Wielkopolski, ul. Mała 5</p>
 </div>
 {PASY}
 </section>
@@ -591,9 +590,9 @@ def kontakt():
 <div class="dane">
 <div><b>Biuro projektowe</b><a href="tel:+48513057543">+48 513 057 543</a></div>
 <div><b>Biuro wykonawcze</b><a href="tel:+48601728276">+48 601 728 276</a></div>
-<div><b>E-mail</b><a href="mailto:biuro@ecotekhome.pl">biuro@ecotekhome.pl</a></div>
-<div><b>Biuro</b>ul. Sportowa 4/I-1, 66-400 Gorzów Wielkopolski<br><span class="szary">poniedziałek - piątek 8:00 - 16:00, sobota 10:00 - 14:00</span></div>
-<div class="szary">EcoTek Home Sp. z o.o., ul. Mała 5, 66-400 Gorzów Wielkopolski<br>NIP 5993239966, REGON 382793792, KRS 0000776212</div>
+<div><b>E-mail</b><a href="mailto:biuro@ecotekhome.eu">biuro@ecotekhome.eu</a></div>
+<div><b>Biuro</b>ul. Mała 5, 66-400 Gorzów Wielkopolski<br><span class="szary">poniedziałek - piątek 8:00 - 16:00</span></div>
+<div class="szary">EcoTek Home Sp. z o.o.<br>NIP 5993239966, REGON 382793792, KRS 0000776212</div>
 </div>
 </div>
 <form id="form" novalidate>
@@ -607,10 +606,10 @@ def kontakt():
 <p class="info" id="info" aria-live="polite"></p>
 </form>
 </div>
-<div class="mapa" id="mapa"><button type="button" id="mapa-btn">Pokaż mapę dojazdu: ul. Sportowa 4, Gorzów Wielkopolski</button></div>
+<div class="mapa" id="mapa"><button type="button" id="mapa-btn">Pokaż mapę dojazdu: ul. Mała 5, Gorzów Wielkopolski</button></div>
 </section>'''
-    strona(s, 'Kontakt - EcoTek Home, Gorzów Wielkopolski, ul. Sportowa 4',
-           'Kontakt z EcoTek Home: biuro projektowe +48 513 057 543, biuro wykonawcze +48 601 728 276, biuro@ecotekhome.pl, ul. Sportowa 4/I-1, Gorzów Wielkopolski.',
+    strona(s, 'Kontakt - EcoTek Home, Gorzów Wielkopolski, ul. Mała 5',
+           'Kontakt z EcoTek Home: biuro projektowe +48 513 057 543, biuro wykonawcze +48 601 728 276, biuro@ecotekhome.eu, ul. Mała 5, Gorzów Wielkopolski.',
            'kontakt', t, okruchy=[('Kontakt', s)], ld=FIRMA_LD)
 
 def polityka():
@@ -621,7 +620,7 @@ def polityka():
 <section class="sek">
 <div class="wrap"><div class="tresc">
 <h2>Administrator danych</h2>
-<p>Administratorem danych osobowych jest EcoTek Home Sp. z o.o. z siedzibą przy ul. Małej 5, 66-400 Gorzów Wielkopolski, wpisana do rejestru przedsiębiorców KRS pod numerem 0000776212, NIP 5993239966, REGON 382793792. Kontakt w sprawie danych: <a href="mailto:biuro@ecotekhome.pl">biuro@ecotekhome.pl</a>, tel. +48 513 057 543.</p>
+<p>Administratorem danych osobowych jest EcoTek Home Sp. z o.o. z siedzibą przy ul. Małej 5, 66-400 Gorzów Wielkopolski, wpisana do rejestru przedsiębiorców KRS pod numerem 0000776212, NIP 5993239966, REGON 382793792. Kontakt w sprawie danych: <a href="mailto:biuro@ecotekhome.eu">biuro@ecotekhome.eu</a>, tel. +48 513 057 543.</p>
 <h2>Formularz kontaktowy i korespondencja</h2>
 <p>Dane podane w formularzu, e-mailu lub przez telefon (imię i nazwisko, e-mail, telefon, treść wiadomości) przetwarzamy, aby odpowiedzieć na zapytanie i przygotować ofertę (art. 6 ust. 1 lit. b RODO), a także w celu ewentualnego dochodzenia roszczeń (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale bez nich nie możemy odpowiedzieć.</p>
 <p>Dane przechowujemy przez czas potrzebny do obsługi zapytania, a jeśli dojdzie do współpracy, przez okres wynikający z przepisów podatkowych i przedawnienia roszczeń.</p>

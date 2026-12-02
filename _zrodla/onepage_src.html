@@ -283,7 +283,7 @@ form .btn{justify-self:start}
   <h1>Domy energooszczędne i szkieletowe - od projektu po meble</h1>
   <p class="lead">Projektujemy i budujemy domy energooszczędne, pasywne i zeroenergetyczne. Całą inwestycję prowadzimy w jednych rękach: od pozwolenia na budowę, przez stan deweloperski lub pod klucz, po meble na wymiar.</p>
   <a class="btn" href="#kontakt">Zapytaj o swój dom</a>
-  <p class="adr">Gorzów Wielkopolski, ul. Sportowa 4/I-1</p>
+  <p class="adr">Gorzów Wielkopolski, ul. Mała 5</p>
  </div>
  <svg class="pasy" aria-hidden="true"><use href="#pas"/></svg>
 </section>
@@ -403,8 +403,8 @@ form .btn{justify-self:start}
    <div class="dane">
     <div><b>Biuro projektowe</b><a href="tel:+48513057543">+48 513 057 543</a></div>
     <div><b>Biuro wykonawcze</b><a href="tel:+48601728276">+48 601 728 276</a></div>
-    <div><b>E-mail</b><a href="mailto:biuro@ecotekhome.pl">biuro@ecotekhome.pl</a></div>
-    <div><b>Adres</b>ul. Sportowa 4/I-1, 66-400 Gorzów Wielkopolski<br><span class="szary">poniedziałek - piątek 8:00 - 16:00, sobota 10:00 - 14:00</span></div>
+    <div><b>E-mail</b><a href="mailto:biuro@ecotekhome.eu">biuro@ecotekhome.eu</a></div>
+    <div><b>Adres</b>ul. Mała 5, 66-400 Gorzów Wielkopolski<br><span class="szary">poniedziałek - piątek 8:00 - 16:00, sobota 10:00 - 14:00</span></div>
     <div class="szary">EcoTek Home Sp. z o.o., NIP 5993239966, REGON 382793792</div>
    </div>
   </div>
@@ -423,7 +423,7 @@ form .btn{justify-self:start}
    <p class="info" id="info" aria-live="polite"></p>
   </form>
  </div>
- <div class="mapa" id="mapa"><button type="button" id="mapa-btn">Pokaż mapę dojazdu: ul. Sportowa 4, Gorzów Wielkopolski</button></div>
+ <div class="mapa" id="mapa"><button type="button" id="mapa-btn">Pokaż mapę dojazdu: ul. Mała 5, Gorzów Wielkopolski</button></div>
 </section>
 </main>
 
@@ -431,8 +431,8 @@ form .btn{justify-self:start}
  <svg class="pasy" aria-hidden="true"><use href="#pas"/></svg>
  <div class="wrap">
   <div><img src="img/logo-jasne.svg" width="220" height="52" alt="EcoTek Home" loading="lazy"><p style="margin-top:16px;font-size:15px;max-width:30em">Projekty, budowa domów energooszczędnych i szkieletowych, meble na wymiar.</p></div>
-  <div><b>Kontakt</b><ul><li><a href="tel:+48513057543">+48 513 057 543</a></li><li><a href="tel:+48601728276">+48 601 728 276</a></li><li><a href="mailto:biuro@ecotekhome.pl">biuro@ecotekhome.pl</a></li></ul></div>
-  <div><b>Adres</b><ul><li>ul. Sportowa 4/I-1</li><li>66-400 Gorzów Wielkopolski</li><li>pn-pt 8-16, sob. 10-14</li></ul></div>
+  <div><b>Kontakt</b><ul><li><a href="tel:+48513057543">+48 513 057 543</a></li><li><a href="tel:+48601728276">+48 601 728 276</a></li><li><a href="mailto:biuro@ecotekhome.eu">biuro@ecotekhome.eu</a></li></ul></div>
+  <div><b>Adres</b><ul><li>ul. Mała 5</li><li>66-400 Gorzów Wielkopolski</li><li>pn-pt 8-16, sob. 10-14</li></ul></div>
   <div><b>Na stronie</b><ul><li><a href="#oferta">Oferta</a></li><li><a href="#gremagor">Domy szkieletowe</a></li><li><a href="#realizacje">Realizacje</a></li><li><a href="#projekty">Projekty</a></li></ul></div>
   <div class="dol"><span>© <span id="rok">2026</span> EcoTek Home Sp. z o.o.</span>{{BADGE_LINK}}</div>
  </div>
@@ -511,7 +511,7 @@ d.querySelectorAll('.karta').forEach(function(k){lz.observe(k)});
 d.getElementById('form').addEventListener('submit',function(e){e.preventDefault();d.getElementById('info').textContent='To podgląd strony: formularz zacznie wysyłać zapytania po wdrożeniu.'});
 // mapa Google dopiero po kliknieciu lub przewinieciu
 var mp=d.getElementById('mapa');
-function mapa(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Sportowa 4, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Sportowa+4,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'}
+function mapa(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Mała 5, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ma%C5%82a+5,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'}
 d.getElementById('mapa-btn').onclick=mapa;
 new IntersectionObserver(function(en,o){if(en[0].isIntersecting){mapa();o.disconnect()}},{rootMargin:'200px'}).observe(mp);
 })();

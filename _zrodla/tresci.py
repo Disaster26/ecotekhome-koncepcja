@@ -97,7 +97,7 @@ REALIZACJE = [
   desc='Drewniana wiata garażowa z pomieszczeniem gospodarczym pod Gorzowem Wielkopolskim: wykonanie i montaż EcoTek Home.',
   fakty=[('Lokalizacja', 'okolice Gorzowa Wlkp.'), ('Nasz zakres', 'wykonanie i montaż'), ('Konstrukcja', 'drewniana'), ('Przeznaczenie', 'garaż i schowek')],
   tekst=['Budujemy nie tylko domy. Ta drewniana wiata garażowa z pomieszczeniem gospodarczym powstała pod Gorzowem Wielkopolskim i ma klasyczny, solidny charakter.',
-         'Jeśli myślą Państwo o podobnej konstrukcji, zapraszamy do biura przy ul. Sportowej 4/I-1 w Gorzowie Wielkopolskim albo do kontaktu telefonicznego. Doradzimy, wykonamy i zamontujemy.']),
+         'Jeśli myślą Państwo o podobnej konstrukcji, zapraszamy do biura przy ul. Małej 5 w Gorzowie Wielkopolskim albo do kontaktu telefonicznego. Doradzimy, wykonamy i zamontujemy.']),
 ]
 
 PROJEKTY = [
