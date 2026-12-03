@@ -222,6 +222,13 @@ ul{margin:0;padding:0;list-style:none}
 .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .galeria button:hover img{transform:scale(1.04)}
 .galeria button:focus-visible{outline:3px solid var(--morski);outline-offset:2px}
+.galeria.rys figure{margin:0}
+.galeria.rys button{background:#fff;border:1px solid var(--linia);width:100%}
+.galeria.rys img{object-fit:contain;padding:8px}
+.galeria.rys button:hover img{transform:none}
+.galeria.rys figcaption{margin-top:8px;font-size:14px;color:var(--szary)}
+.tabela tr.pod th,.tabela tr.pod td{font-weight:700;color:var(--tekst)}
+.przyk{font:600 14px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--morski-c);margin-bottom:10px}
 .zrodlo{margin-top:12px;font-size:13px;color:var(--szary)}
 .tabela{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
 .tabela th,.tabela td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--linia);vertical-align:top}
@@ -257,9 +264,17 @@ textarea{min-height:140px;resize:vertical}
 .zgoda input{width:20px;height:20px;flex:none;margin-top:1px}
 form .btn{justify-self:start}
 .info{font-size:15px;color:var(--ziel-c);font-weight:600;min-height:1em}
-.mapa{margin-top:clamp(56px,7vw,96px);height:440px;background:var(--tlo2)}
+.mapa{margin-top:clamp(56px,7vw,96px);height:440px;background:#EDEAE4;position:relative;overflow:hidden}
 .mapa iframe{width:100%;height:100%;border:0;display:block}
-.mapa button{width:100%;height:100%;border:0;background:var(--tlo2);font:600 17px Manrope,sans-serif;color:var(--tekst);cursor:pointer}
+.mapa-tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:none;object-position:50% 50%}
+.mapa-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));line-height:0}
+.mapa-karta{position:absolute;left:clamp(16px,3vw,56px);top:24px;background:#fff;padding:18px 20px;box-shadow:0 8px 28px rgba(0,0,0,.16);max-width:340px;display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--szary)}
+.mapa-karta b{font:600 18px Jost,sans-serif;color:var(--tekst)}
+.mapa-akcje{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mapa-akcje .btn{min-height:44px;padding:0 18px;font-size:15px}
+.mapa-akcje button{min-height:44px;padding:0 16px;border:1.5px solid var(--morski-c);background:#fff;color:var(--morski-c);font:600 15px Manrope,sans-serif;cursor:pointer}
+.mapa-akcje button:focus-visible{outline:3px solid var(--morski);outline-offset:2px}
+.mapa-osm{position:absolute;right:6px;bottom:4px;font-size:11px;color:#444;background:rgba(255,255,255,.8);padding:1px 5px}
 .stopka{background:var(--grafit);color:#D5DCDB;padding:0 0 26px}
 .stopka .pasy{margin-bottom:56px}
 .stopka .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
@@ -371,7 +386,9 @@ body{font-size:16px}
 .dwa{grid-template-columns:1fr}
 form .btn{width:100%}
 .cta .btn{width:100%}
-.mapa{height:320px}
+.mapa{height:440px}
+.mapa-karta{left:12px;right:12px;top:auto;bottom:12px;max-width:none;padding:14px 16px}
+.mapa-osm{top:4px;bottom:auto}
 .stopka .wrap{gap:26px 20px}
 .mob{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--linia);transform:translateY(110%);transition:transform .25s}
 .mob.widac{transform:none}
@@ -420,7 +437,7 @@ form .btn{width:100%}
 <a class="btn" href="../../kontakt/">Napisz do&nbsp;nas</a>
 <h2 style="margin-top:32px">Oferta</h2><ul class="nav"><li><a href="../../projektowanie/">Projektowanie</a></li><li><a href="../../budowa-domow/">Budowa domów</a></li><li><a href="../../wykonczenie-wnetrz-meble-na-wymiar/">Wnętrza i&nbsp;meble na&nbsp;wymiar</a></li><li><a href="../../domy-szkieletowe-gremagor/">Domy szkieletowe GreMagor</a></li></ul></aside>
 </div>
-<div class="wrap" style="margin-top:clamp(48px,6vw,80px)"><nav class="nast" aria-label="Inne"><a class="nx" href="../../projekty-domow/domek-letniskowy-caloroczny/"><span>Następny</span><b>Domek letniskowy całoroczny</b></a></nav><a class="dalej" href="../../projekty-domow/">Wszystkie projekty domów</a></div>
+<div class="wrap" style="margin-top:clamp(48px,6vw,80px)"><nav class="nast" aria-label="Inne"><a href="../../projekty-domow/osiedle-domow-jednorodzinnych-kolczyn/"><span>Poprzedni</span><b>Osiedle 15 domów jednorodzinnych w&nbsp;Kołczynie</b></a><a class="nx" href="../../projekty-domow/domek-letniskowy-caloroczny/"><span>Następny</span><b>Domek letniskowy całoroczny</b></a></nav><a class="dalej" href="../../projekty-domow/">Wszystkie projekty domów</a></div>
 </section>
 </main>
 <section class="cta">
@@ -493,7 +510,7 @@ var f=d.getElementById('form');
 if(f)f.addEventListener('submit',function(e){e.preventDefault();d.getElementById('info').textContent='To podgląd strony: po uruchomieniu na ecotekhome.pl zapytania z formularza będą trafiać na biuro@ecotekhome.eu.'});
 var mp=d.getElementById('mapa');
 if(mp){
-var mapa=function(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Mała 5, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ma%C5%82a+5,+66-400+Gorz%C3%B3w+Wielkopolski&z=15&output=embed"></iframe>'};
+var mapa=function(){if(mp.dataset.ok)return;mp.dataset.ok=1;mp.innerHTML='<iframe title="Mapa dojazdu: EcoTek Home, ul. Mała 5, Gorzów Wielkopolski" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1208!2d15.2176403!3d52.7276919!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47071f5808f9c43b%3A0xfcecc2bc525fbc9f!2sEcoTek%20Home%20Sp.%20z%20o.o.!5e0!3m2!1spl!2spl!4v1796284880000!5m2!1spl!2spl" allowfullscreen></iframe>'};
 d.getElementById('mapa-btn').onclick=mapa;
 var zg='';try{zg=localStorage.getItem('ecotek_zgoda')}catch(e){}
 if(zg==='tak')new IntersectionObserver(function(en,o){if(en[0].isIntersecting){mapa();o.disconnect()}},{rootMargin:'200px'}).observe(mp);

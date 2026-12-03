@@ -395,7 +395,19 @@ def projektowanie():
                      'Projekty budowlane, techniczne i wykonawcze domów, budynków wielorodzinnych i obiektów publicznych we wszystkich branżach. Formalności do pozwolenia na budowę, nadzory. Gorzów Wlkp.',
                      'Projekty budowlane we wszystkich branżach',
                      'Od koncepcji, przez projekt budowlany i wykonawczy, po pozwolenie na budowę. Biuro projektowe z doświadczeniem od 1986 roku.',
-                     'projektowanie', 'Wizualizacja energooszczędnego domu z poddaszem użytkowym (projekt D-3)', tr)
+                     'projektowanie', 'Wizualizacja energooszczędnego domu z poddaszem użytkowym (projekt D-3)', tr, po=przyklad_projektu('../'))
+
+def przyklad_projektu(P):
+    u = 'projekty-domow/osiedle-domow-jednorodzinnych-kolczyn/'
+    return f'''
+<section class="sek szare">
+<div class="wrap wars" style="margin-top:0">
+<a class="wars-foto" href="{P}{u}">{obraz(P, "p-kolczyn-2", "Wizualizacja domu z osiedla w Kołczynie od strony tarasu", "(max-width:760px) 100vw, (max-width:1280px) 50vw, 700px", max_w=1600)}</a>
+<div><p class="przyk">Przykładowy projekt</p><h2>Osiedle 15 domów jednorodzinnych w Kołczynie</h2>
+<p>Koncepcja osiedla od podziału działki i warunków zabudowy po rzuty, przekrój, elewacje i wizualizacje. Dom z poddaszem dla rodziny 4-6 osób, 138,77 m² powierzchni użytkowej, ogrzewanie pompą ciepła.</p>
+<a class="dalej" href="{P}{u}">Zobacz projekt i rysunki</a></div>
+</div>
+</section>'''
 
 def budowa():
     tr = f'''<h2>Budowa domu w stanie deweloperskim lub pod klucz</h2>
@@ -516,7 +528,7 @@ def realizacje():
 def projekty():
     s = 'projekty-domow/'; P = '../'
     pre, h = ph(s, [('Projekty domów', s)], 'Projekty domów energooszczędnych',
-                'Domy parterowe i z poddaszem, domek całoroczny, budynki wielorodzinne i dom na wodzie. Każdy projekt dopasujemy do działki i potrzeb.',
+                'Osiedle domów jednorodzinnych, domy parterowe i z poddaszem, domek całoroczny, budynki wielorodzinne i dom na wodzie. Każdy projekt dopasujemy do działki i potrzeb.',
                 'projekty', 'Wizualizacja domu parterowego D-5', przycisk=('Zapytaj o projekt', 'kontakt/'))
     k = ''.join(karta(P, x, 'p') for x in PROJEKTY)
     t = h + f'''
@@ -524,7 +536,7 @@ def projekty():
 <div class="wrap"><div class="siatka">{k}</div></div>
 </section>'''
     strona(s, 'Projekty domów energooszczędnych i szkieletowych | EcoTek Home',
-           'Projekty domów EcoTek Home: domy parterowe T-1, D-2, D-5, domy z poddaszem D-3 i D-4, domek całoroczny 40 m², budynek rekreacyjny D-1, domy wielorodzinne i dom na wodzie.',
+           'Projekty domów EcoTek Home: osiedle 15 domów jednorodzinnych w Kołczynie, domy parterowe T-1, D-2, D-5, domy z poddaszem D-3 i D-4, domek całoroczny 40 m², budynek rekreacyjny D-1, domy wielorodzinne i dom na wodzie.',
            'projekty', t, okruchy=[('Projekty domów', s)], head=pre)
     for i, x in enumerate(PROJEKTY):
         szczegol(x, i, PROJEKTY, 'projekty-domow', 'Projekty domów', 'projektu')
@@ -553,8 +565,12 @@ def szczegol(x, i, lista, baza, nazwa, dop):
         foto_attr = f' data-duze="{P}{duze(k1)}" data-opis="{tyt}"'
     tab = ''
     if x.get('tabela'):
-        tab = '<h2>Zestawienie pomieszczeń</h2><table class="tabela"><tbody>' + ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in x['tabela']) + f'<tr class="suma"><th scope="row">Razem</th><td>{x["suma"]}</td></tr></tbody></table>'
+        tab = '<h2>Zestawienie pomieszczeń</h2><table class="tabela"><tbody>' + ''.join(f'<tr{" class=\"pod\"" if a.endswith("razem") else ""}><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in x['tabela']) + f'<tr class="suma"><th scope="row">Razem</th><td>{x["suma"]}</td></tr></tbody></table>'
     tekst = ''.join(f'<p>{p}</p>' for p in x['tekst'])
+    if x.get('rysunki'):
+        gal += '<h2>Rysunki koncepcji</h2><div class="galeria rys">' + ''.join(
+            f'<figure><button type="button" data-duze="{P}{duze(rk)}" data-opis="{tyt}: {ro}" aria-label="Powiększ rysunek: {ro}">{obraz(P, rk, tyt + ": " + ro.lower(), "(max-width:760px) 46vw, (max-width:1100px) 30vw, 300px", max_w=900)}</button><figcaption>{ro}</figcaption></figure>'
+            for rk, ro in x['rysunki']) + '</div>'
     pv = lista[i - 1] if i > 0 else None
     nx = lista[i + 1] if i + 1 < len(lista) else None
     nast = '<nav class="nast" aria-label="Inne">'
@@ -606,7 +622,13 @@ def kontakt():
 <p class="info" id="info" aria-live="polite"></p>
 </form>
 </div>
-<div class="mapa" id="mapa"><button type="button" id="mapa-btn">Pokaż mapę dojazdu: ul. Mała 5, Gorzów Wielkopolski</button></div>
+<div class="mapa" id="mapa">
+<img class="mapa-tlo" src="{P}img/mapa-2600.webp" width="2600" height="440" alt="Mapa dojazdu: biuro EcoTek Home przy ul. Małej 5 w Gorzowie Wielkopolskim, przy Alejach 11 Listopada" loading="lazy" decoding="async">
+<span class="mapa-pin" aria-hidden="true"><svg viewBox="0 0 32 44" width="36" height="50"><path d="M16 0C7.2 0 0 7 0 15.8 0 27.6 16 44 16 44s16-16.4 16-28.2C32 7 24.8 0 16 0z" fill="#1AA757"/><circle cx="16" cy="15.5" r="6.5" fill="#fff"/></svg></span>
+<div class="mapa-karta"><b>EcoTek Home Sp. z o.o.</b><span>ul. Mała 5, 66-400 Gorzów Wielkopolski</span>
+<div class="mapa-akcje"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=EcoTek+Home+Sp.+z+o.o.%2C+Ma%C5%82a+5%2C+66-400+Gorz%C3%B3w+Wielkopolski&amp;destination_place_id=ChIJO8T5CFgfB0cRn7xfUrzC7Pw" target="_blank" rel="noopener">Wyznacz trasę</a><button type="button" id="mapa-btn">Mapa Google</button></div></div>
+<small class="mapa-osm">&copy; autorzy OpenStreetMap</small>
+</div>
 </section>'''
     strona(s, 'Kontakt - EcoTek Home, Gorzów Wielkopolski, ul. Mała 5',
            'Kontakt z EcoTek Home: biuro projektowe +48 513 057 543, biuro wykonawcze +48 601 728 276, biuro@ecotekhome.eu, ul. Mała 5, Gorzów Wielkopolski.',
