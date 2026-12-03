@@ -101,12 +101,12 @@ REALIZACJE = [
 ]
 
 PROJEKTY = [
- dict(slug='osiedle-domow-jednorodzinnych-kolczyn', k='p-kolczyn', n=2, tytul='Osiedle 15 domów jednorodzinnych w Kołczynie',
+ dict(slug='osiedle-15-domow-jednorodzinnych', k='p-osiedle15', n=2, tytul='Osiedle 15 domów jednorodzinnych',
   fakt='Koncepcja osiedla: 15 wolno stojących domów z poddaszem, 138,77 m² powierzchni użytkowej, pompa ciepła.',
-  title='Osiedle 15 domów jednorodzinnych w Kołczynie - projekt koncepcyjny | EcoTek Home',
-  desc='Projekt koncepcyjny osiedla 15 wolno stojących domów jednorodzinnych z poddaszem użytkowym w Kołczynie (gm. Krzeszyce): 138,77 m² powierzchni użytkowej, pompa ciepła, rzuty, przekrój, elewacje i wizualizacje.',
-  fakty=[('Rodzaj', 'projekt koncepcyjny osiedla'), ('Lokalizacja', 'Kołczyn, gm. Krzeszyce'), ('Budynki', '15 domów wolno stojących'), ('Powierzchnia użytkowa', '138,77 m²'), ('Powierzchnia zabudowy', '108,84 m²'), ('Ogrzewanie', 'powietrzna pompa ciepła')],
-  tekst=['Koncepcja architektoniczno-budowlana osiedla 15 wolno stojących domów jednorodzinnych w Kołczynie (gmina Krzeszyce), wraz z infrastrukturą techniczną i zagospodarowaniem terenu. Teren nie jest objęty miejscowym planem, dlatego inwestycję przygotowaliśmy na podstawie decyzji o warunkach zabudowy, po podziale działki rolnej na 15 działek budowlanych.',
+  title='Osiedle 15 domów jednorodzinnych - projekt koncepcyjny | EcoTek Home',
+  desc='Projekt koncepcyjny osiedla 15 wolno stojących domów jednorodzinnych z poddaszem użytkowym w powiecie sulęcińskim: 138,77 m² powierzchni użytkowej, pompa ciepła, rzuty, przekrój, elewacje i wizualizacje.',
+  fakty=[('Rodzaj', 'projekt koncepcyjny osiedla'), ('Lokalizacja', 'powiat sulęciński, lubuskie'), ('Budynki', '15 domów wolno stojących'), ('Powierzchnia użytkowa', '138,77 m²'), ('Powierzchnia zabudowy', '108,84 m²'), ('Ogrzewanie', 'powietrzna pompa ciepła')],
+  tekst=['Koncepcja architektoniczno-budowlana osiedla 15 wolno stojących domów jednorodzinnych w powiecie sulęcińskim, wraz z infrastrukturą techniczną i zagospodarowaniem terenu. Teren nie jest objęty miejscowym planem, dlatego inwestycję przygotowaliśmy na podstawie decyzji o warunkach zabudowy, po podziale działki rolnej na 15 działek budowlanych.',
          'Na każdej działce projektujemy dom z poddaszem użytkowym i tarasem dostępnym z pokoju dziennego, dojścia i dojazd z kostki betonowej, dwa miejsca postojowe, plac na pojemniki na odpady, własne ujęcie wody, szczelny zbiornik na nieczystości oraz przyłącze elektroenergetyczne.',
          'Dom jest przeznaczony dla rodziny 4-6 osób. Na parterze jest pokój dzienny z otwartą kuchnią i spiżarnią, dwa pokoje, łazienka, WC i pomieszczenie gospodarcze, a całość łączy obszerny przedsionek z korytarzem biegnącym wzdłuż budynku. Na poddaszu są dwa pokoje z garderobami i łazienka.',
          'Ogrzewanie podłogowe i ciepłą wodę zapewnia powietrzna pompa ciepła zasilana prądem. Budynek ma konstrukcję tradycyjną murowaną: ściany z bloczków gazobetonowych docieplone styropianem, prefabrykowane drewniane wiązary dachowe, dach kryty dachówką ceramiczną i docieplony wełną mineralną, okna PCW z pakietem trójszybowym (U poniżej 0,9). Elewację wykańcza tynk cienkowarstwowy z deską elewacyjną lub tynkiem imitującym drewno.',
@@ -114,7 +114,7 @@ PROJEKTY = [
   tabela=[('Przedsionek', '5,71 m²'), ('Spiżarnia', '3,26 m²'), ('Pokój dzienny z aneksem kuchennym', '33,23 m²'), ('Pokój', '9,49 m²'), ('Pokój', '14,73 m²'), ('Korytarz', '7,96 m²'), ('Łazienka', '6,66 m²'), ('Pomieszczenie gospodarcze', '3,50 m²'), ('WC', '1,98 m²'), ('Parter razem', '86,52 m²'),
           ('Korytarz (poddasze)', '9,13 m²'), ('Pokój', '14,40 m²'), ('Garderoba', '4,29 m²'), ('Łazienka', '5,78 m²'), ('Pokój', '14,40 m²'), ('Garderoba', '4,25 m²'), ('Poddasze razem', '52,25 m²')],
   suma='138,77 m²',
-  rysunki=[('p-kolczyn-pzt', 'Zagospodarowanie terenu osiedla'), ('p-kolczyn-rzut-parter', 'Rzut parteru'), ('p-kolczyn-rzut-poddasze', 'Rzut poddasza'), ('p-kolczyn-przekroj', 'Przekrój'), ('p-kolczyn-elewacje', 'Elewacje')]),
+  rysunki=[('p-osiedle15-pzt', 'Zagospodarowanie terenu osiedla'), ('p-osiedle15-rzut-parter', 'Rzut parteru'), ('p-osiedle15-rzut-poddasze', 'Rzut poddasza'), ('p-osiedle15-przekroj', 'Przekrój'), ('p-osiedle15-elewacje', 'Elewacje')]),
  dict(slug='dom-na-wodzie', k='p-woda', tytul='Dom na wodzie',
   fakt='Koncepcja: szkielet drewniany GreMagor na stalowym pontonie.',
   title='Dom na wodzie - projekt koncepcyjny GreMagor | EcoTek Home',

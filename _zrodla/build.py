@@ -398,12 +398,12 @@ def projektowanie():
                      'projektowanie', 'Wizualizacja energooszczędnego domu z poddaszem użytkowym (projekt D-3)', tr, po=przyklad_projektu('../'))
 
 def przyklad_projektu(P):
-    u = 'projekty-domow/osiedle-domow-jednorodzinnych-kolczyn/'
+    u = 'projekty-domow/osiedle-15-domow-jednorodzinnych/'
     return f'''
 <section class="sek szare">
 <div class="wrap wars" style="margin-top:0">
-<a class="wars-foto" href="{P}{u}">{obraz(P, "p-kolczyn-2", "Wizualizacja domu z osiedla w Kołczynie od strony tarasu", "(max-width:760px) 100vw, (max-width:1280px) 50vw, 700px", max_w=1600)}</a>
-<div><p class="przyk">Przykładowy projekt</p><h2>Osiedle 15 domów jednorodzinnych w Kołczynie</h2>
+<a class="wars-foto" href="{P}{u}">{obraz(P, "p-osiedle15-2", "Wizualizacja domu z projektu osiedla 15 domów, od strony tarasu", "(max-width:760px) 100vw, (max-width:1280px) 50vw, 700px", max_w=1600)}</a>
+<div><p class="przyk">Przykładowy projekt</p><h2>Osiedle 15 domów jednorodzinnych</h2>
 <p>Koncepcja osiedla od podziału działki i warunków zabudowy po rzuty, przekrój, elewacje i wizualizacje. Dom z poddaszem dla rodziny 4-6 osób, 138,77 m² powierzchni użytkowej, ogrzewanie pompą ciepła.</p>
 <a class="dalej" href="{P}{u}">Zobacz projekt i rysunki</a></div>
 </div>
@@ -536,7 +536,7 @@ def projekty():
 <div class="wrap"><div class="siatka">{k}</div></div>
 </section>'''
     strona(s, 'Projekty domów energooszczędnych i szkieletowych | EcoTek Home',
-           'Projekty domów EcoTek Home: osiedle 15 domów jednorodzinnych w Kołczynie, domy parterowe T-1, D-2, D-5, domy z poddaszem D-3 i D-4, domek całoroczny 40 m², budynek rekreacyjny D-1, domy wielorodzinne i dom na wodzie.',
+           'Projekty domów EcoTek Home: osiedle 15 domów jednorodzinnych, domy parterowe T-1, D-2, D-5, domy z poddaszem D-3 i D-4, domek całoroczny 40 m², budynek rekreacyjny D-1, domy wielorodzinne i dom na wodzie.',
            'projekty', t, okruchy=[('Projekty domów', s)], head=pre)
     for i, x in enumerate(PROJEKTY):
         szczegol(x, i, PROJEKTY, 'projekty-domow', 'Projekty domów', 'projektu')
